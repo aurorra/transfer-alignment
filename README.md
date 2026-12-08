@@ -298,11 +298,15 @@ The main results are stored in JSONL summaries for each seed and transfer direct
 
 ## Reproducibility
 
-The code fixes Python, NumPy, and PyTorch random seeds and enables deterministic PyTorch behavior where supported.
+The code fixes Python, NumPy, and PyTorch random seeds and enables deterministic PyTorch behavior where supported. For runtime comparisons, embedding extraction should be enabled because reusing cached embeddings measures loading time rather than full embedding-extraction time.
 
-For runtime comparisons, embedding extraction should be enabled because reusing cached embeddings measures loading time rather than full embedding-extraction time.
-
-The exact package versions used on the original experiment machine should be reproduced through `requirements.txt`. CUDA/PyTorch builds may still need to be adapted to the available GPU hardware.
+The experimental environment is documented in requirements.txt. The hardware and software configuration is as follows:
+- Python: 3.10.12
+- PyTorch: 2.1.2+cu121
+- PyTorch CUDA build: 12.1
+- NVIDIA driver: 560.35.05
+- GPU: NVIDIA GeForce RTX 3090 (24 GB VRAM)
+CUDA/PyTorch builds may need to be adapted to the available GPU hardware.
 
 ## Citation
 
